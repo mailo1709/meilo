@@ -1,0 +1,50 @@
+:root { color-scheme: dark; --state: #6b7280; }
+[data-state="listening"] { --state: #2f7df6; }
+[data-state="thinking"] { --state: #6d5df6; }
+[data-state="speaking"] { --state: #14a3a8; }
+[data-state="muted"], [data-state="denied"], [data-state="failed"], [data-state="unsupported"] { --state: #e58a1f; }
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body {
+  height: 100dvh; display: flex; flex-direction: column; background: #000; color: #fff;
+  font: 17px/1.45 system-ui, sans-serif;
+  padding: max(12px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom));
+}
+header { display: flex; justify-content: space-between; align-items: center; }
+h1 { font-size: 17px; letter-spacing: .25em; }
+h2 { font-size: 22px; }
+button, input, select { font: inherit; color: inherit; border: 0; border-radius: 12px; min-height: 44px; }
+button { background: #1c1c1e; padding: 0 16px; cursor: pointer; }
+#open-settings { background: none; padding: 0; color: #9ca3af; }
+
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+#transcript { flex: 1; min-height: 0; width: 100%; overflow-y: auto; padding-top: 12px; }
+#question { color: #9ca3af; margin-bottom: 12px; }
+#reply { font-size: 20px; white-space: pre-wrap; }
+#error { color: #ffb35c; margin-top: 12px; }
+
+#orb {
+  flex: none; width: 190px; height: 190px; border-radius: 50%; padding: 25px;
+  background: color-mix(in srgb, var(--state) 25%, transparent); transition: background .25s;
+}
+#orb span { display: block; height: 100%; border-radius: 50%; background: var(--state); transition: background .25s; }
+[data-state="listening"] #orb span, [data-state="thinking"] #orb span, [data-state="speaking"] #orb span {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse { 50% { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { #orb span { animation: none !important; } }
+
+#status { text-align: center; }
+#hint { color: #9ca3af; font-size: 15px; }
+#stop { width: 100%; color: #ff6b61; }
+
+dialog { width: calc(100% - 32px); max-width: 420px; margin: auto; border: 0; border-radius: 20px; padding: 20px; background: #1c1c1e; color: #fff; }
+dialog::backdrop { background: rgb(0 0 0 / .7); }
+form { display: grid; gap: 14px; }
+form p { color: #9ca3af; font-size: 14px; }
+label { display: grid; gap: 6px; }
+input, select { width: 100%; background: #2c2c2e; padding: 0 12px; }
+form button { background: #2c2c2e; }
+.primary { background: #2563eb; }
+.danger { color: #ff6b61; }

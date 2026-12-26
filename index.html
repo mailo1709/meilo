@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Nur eigener Code darf laufen, und Daten gehen ausschließlich an die Claude-API. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.anthropic.com; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <title>MEILO</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-state="idle">
+  <header>
+    <h1>MEILO</h1>
+    <button id="open-settings" type="button">Einstellungen</button>
+  </header>
+
+  <main>
+    <section id="transcript">
+      <p id="question"></p>
+      <p id="reply"></p>
+      <p id="error" role="alert"></p>
+    </section>
+    <button id="orb" type="button" aria-labelledby="title hint"><span></span></button>
+    <div id="status" role="status">
+      <h2 id="title"></h2>
+      <p id="hint"></p>
+    </div>
+    <button id="stop" type="button" hidden>Beenden</button>
+  </main>
+
+  <dialog id="settings">
+    <form id="settings-form" method="dialog">
+      <h2>Einstellungen</h2>
+      <label>Claude-API-Schlüssel
+        <input id="key" type="password" autocomplete="off" placeholder="sk-ant-…">
+      </label>
+      <p>Von platform.claude.com. Er wird nur in diesem Browser gespeichert und nur an Claude gesendet.</p>
+      <label>KI-Modell
+        <select id="model">
+          <option value="claude-opus-5-6">Opus 5.6 (am stärksten)</option>
+          <option value="claude-sonnet-5-6">Sonnet 5.6 (ausgewogen)</option>
+          <option value="claude-haiku-5-5">Haiku 5.5 (am günstigsten)</option>
+        </select>
+      </label>
+      <button class="primary">Speichern</button>
+      <button id="delete-data" type="button" class="danger">Schlüssel und Verlauf löschen</button>
+      <p>Noch nicht verfügbar: Websuche, Kalender, E-Mails, Nachrichten und Erinnerungen.</p>
+    </form>
+  </dialog>
+</body>
+</html>
